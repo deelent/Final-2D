@@ -12,6 +12,7 @@ public class GameController : MonoBehaviour
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
+    [SerializeField] private List<GameObject> _requiredItems;
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -22,9 +23,10 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Start()
     {
+        _timeRemaining = _maxTimeSeconds;
         SetGameEnabled(false);
-
         // Tell the HUD what the required items are.
+        _hud.SetRequiredItems(_requiredItems);
     }
 
     // ------------------------------------------------------------------------
