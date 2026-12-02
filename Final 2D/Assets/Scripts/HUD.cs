@@ -12,7 +12,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _rarePointsText;
     [SerializeField] private TextMeshProUGUI _timerText;
 
-    private List<ChecklistItemUI> _checklistItems;
+    [SerializeField] private List<ChecklistItemUI> _checklistItems;
 
     // ------------------------------------------------------------------------
     public void SetRequiredItems (List<GameObject> items)
@@ -66,7 +66,6 @@ public class HUD : MonoBehaviour
     public void UpdateTimerText (float timeLeft)
     {
         // Update the timer text.
-        _timerText.text =
-        "Time: " + timeLeft;
+        _timerText.text = "Time: " + timeLeft;
     }
 }

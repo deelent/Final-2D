@@ -24,9 +24,9 @@ public class GameController : MonoBehaviour
     private void Start()
     {
         _timeRemaining = _maxTimeSeconds;
-        SetGameEnabled(false);
         // Tell the HUD what the required items are.
         _hud.SetRequiredItems(_requiredItems);
+        SetGameEnabled(false);
     }
 
     // ------------------------------------------------------------------------
@@ -59,7 +59,7 @@ public class GameController : MonoBehaviour
         _rarePoints = 0;
         _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
 
-        _timeRemaining = _maxTimeSeconds;
+        
         _hud.UpdateTimerText(_timeRemaining);
     }
 
@@ -73,11 +73,11 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void EndGame()
     {
-        SetGameEnabled(false);
-
         // Calculate the player's total points.
-
+        SetGameEnabled(false);
+        int totalPoints = _commonPoints + _uncommonPoints + _rarePoints;
         // Tell the GameOverUI.
+        _gameOverUI.Activate(_commonPoints, _uncommonPoints, _rarePoints, totalPoints);
     }
 
     // ------------------------------------------------------------------------
@@ -91,14 +91,27 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     // You will need to ADD PARAMETERS to this method to represent the GameObject
     //  kicked and the rarity of that object.
-    public void Kicked()
+    public void Kicked(GameObject item, Rarity rarity)
     {
+        switch (rarity)
+        {
+            case Rarity.Common:
+                _commonPoints++;
+                break;
+
+            case Rarity.Uncommon:
+                _uncommonPoints++;
+                break;
+
+            case Rarity.Rare:
+                _rarePoints++;
+                break;
+        }
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
-        
-
+            _hud.KickedItem(item);
         // Tell the HUD what item was kicked, and how many points we now have.
-        
+        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
     }
 }

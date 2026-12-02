@@ -3,7 +3,7 @@ using UnityEngine;
 public class KickAttack : MonoBehaviour
 {
     [SerializeField] public float _lifetime = 0.1f;
-    [SerializeField] private Vector3 _kickAmount = Vector3.up;
+    [SerializeField] private Vector2 _kickAmount = Vector2.up;
     private float _timer;
 
     // Add a member variable to represent the timer.

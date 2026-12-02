@@ -10,13 +10,19 @@ public class Player : MonoBehaviour
     //      Rigidbody, Animator, and SpriteRenderer.
     [SerializeField] private float _speed;
     [SerializeField] private float _jump;
-    private Rigidbody _rigidbody;
+    [SerializeField] private Rigidbody2D _rigidbody;
     private Animator _animator;
     private SpriteRenderer _spriteRenderer;
 
-
     private bool _facingLeft;
     private bool _isGrounded;
+
+    private void Start()
+    {
+        _rigidbody = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+    }
 
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
@@ -30,7 +36,7 @@ public class Player : MonoBehaviour
             _rigidbody.linearVelocity.y);
         //jump
         if ((Input.GetKeyDown(KeyCode.W) ||
-            Input.GetKeyDown(KeyCode.UpArrow) && _isGrounded))
+            Input.GetKeyDown(KeyCode.UpArrow)) && _isGrounded)
         {
             _isGrounded = false;
 
@@ -60,10 +66,8 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Kick()
     {
-        _animator.SetTrigger("kicking");
         // Set animation parameter.
-        _animator.SetBool("leftKick", _facingLeft);
-        _animator.SetBool("rightKick", !_facingLeft);
+        _animator.SetTrigger("kicking");
         // Either activate left or right kick based on character facing
         if (_facingLeft)
         {
@@ -82,7 +86,7 @@ public class Player : MonoBehaviour
     //      jump again.
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag.Equals("ground"))
+        if (collision.gameObject.CompareTag("Ground"))
         {
             _isGrounded = true;
         }
