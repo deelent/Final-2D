@@ -27,6 +27,11 @@ public class Kickable : MonoBehaviour
     public void Kick(Vector2 force)
     {
         // Set the 'was kicked' flag.
+        // make sure it's not counting twice
+        if (_wasKicked)
+        {
+            return;
+        }
         _wasKicked = true;
 
         // Add the input force to the rigidbody to make the item fly.
