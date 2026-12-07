@@ -17,10 +17,10 @@ TODO.
 
 ### Milestone 2
 #### Report 1
-TODO.
+Hello! I like the approach of making it outdoors, and everything seems to work according to the rubric. However, the beer is stuck inside the tilemap and I can't find the mushroom anywhere. Other than that everything seems to be in place :D
 
 #### Report 2
-TODO.
+a couple of issues i found, mostly related to items: items are being counted for points twice, and the mushroom is stuck out of bounds inside of the leftmost building. fix some of these minor issues and you should be good to go
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)
