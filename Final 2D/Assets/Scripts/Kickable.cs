@@ -40,18 +40,18 @@ public class Kickable : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // If this object was kicked, explode.
-        //if (_wasKicked)
-        //{
-            //Explode();
-        //}
+        if (_wasKicked)
+        {
+            Explode();
+        }
     }
 
     // ------------------------------------------------------------------------
     private void Explode()
     {
         // Create the explosion VFX.
-        Instantiate(_explosionVfxPrefab);
+        Instantiate(_explosionVfxPrefab, transform.position, transform.rotation);
         // Destroy this item.
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 }

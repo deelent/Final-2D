@@ -11,14 +11,23 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _rarePointsText;
     [SerializeField] private TextMeshProUGUI _finalPointsText;
 
-    private string _itemString = "Final score: ";
 
     // ------------------------------------------------------------------------
     public void Activate(int commonPoints, int uncommonPoints, int rarePoints, int finalPoints)
     {
         gameObject.SetActive(true);
-
         // Update the points text with the final scores.
+        _commonPointsText.text =
+            "Common: " + commonPoints;
+
+        _uncommonPointsText.text =
+            "Uncommon: " + uncommonPoints;
+
+        _rarePointsText.text =
+            "Rare: " + rarePoints;
+
+        _finalPointsText.text =
+            "Final score: " + finalPoints;
     }
 
     // ------------------------------------------------------------------------
